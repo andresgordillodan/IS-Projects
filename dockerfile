@@ -10,7 +10,7 @@ RUN curl -fsSL https://ollama.com/install.sh | sh
 
 # Model store + choose ONE model
 ENV OLLAMA_MODELS=/models
-ENV OLLAMA_MODEL=mistral:7b
+ENV OLLAMA_MODEL=
 RUN mkdir -p "$OLLAMA_MODELS"
 
 # Pull model; clean caches in the SAME layer
@@ -42,7 +42,7 @@ COPY --from=builder --chown=10001:10001 /models /models
 
 USER app
 ENV OLLAMA_MODELS=/models
-ENV OLLAMA_HOST=0.0.0.0:11434
+ENV OLLAMA_HOST=0.0.0.0:11435
 
 # Simple healthcheck: list local models
 HEALTHCHECK --interval=30s --timeout=5s --start-period=20s --retries=3 \
